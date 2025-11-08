@@ -1,2 +1,26 @@
+modules = ["java-graalvm22.3"]
 [agent]
 expertMode = true
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Shopping Cart System"
+
+[[workflows.workflow]]
+name = "Shopping Cart System"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd src && java ShoppingCartSystem"
+
+[workflows.workflow.metadata]
+outputType = "console"
